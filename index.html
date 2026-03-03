@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Генератор странных оправданий</title>
+    <style>
+        /* Хардкорный стиль в стиле "терминал встречает магию" */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0b0c10 0%, #1a1e2a 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            padding: 1rem;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .generator-card {
+            background: rgba(18, 22, 36, 0.95);
+            backdrop-filter: blur(8px);
+            border: 2px solid #2e3a55;
+            border-radius: 32px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8), 0 0 0 1px #4f6b8a inset;
+            transition: border-color 0.3s;
+        }
+
+        h1 {
+            color: #b7e1fa;
+            font-size: 2.2rem;
+            letter-spacing: -1px;
+            text-align: center;
+            margin-bottom: 2rem;
+            text-shadow: 0 0 10px #4e9aca;
+            font-weight: 500;
+            border-bottom: 2px dashed #2e3a55;
+            padding-bottom: 1rem;
+        }
+
+        /* Зона оправдания — тут вся магия */
+        .excuse-display {
+            background: #0f121b;
+            border-radius: 24px;
+            padding: 2.5rem 1.5rem;
+            margin: 1.5rem 0 2rem 0;
+            border: 2px solid #3d4f6b;
+            box-shadow: inset 0 8px 12px rgba(0,0,0,0.6), 0 0 0 2px #1f2937;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .excuse-text {
+            color: #d6edff;
+            font-size: 1.8rem;
+            line-height: 1.4;
+            text-align: center;
+            word-break: break-word;
+            font-weight: 400;
+            text-shadow: 0 0 8px #3f7e9c;
+            transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Анимация "появления" */
+        .excuse-text.pop {
+            transform: scale(1.02);
+            opacity: 0.9;
+        }
+
+        /* Кнопка — главный элемент */
+        .generate-btn {
+            width: 100%;
+            background: #28344a;
+            border: 3px solid #4e7b9e;
+            color: #e8f0fe;
+            font-family: inherit;
+            font-size: 2rem;
+            font-weight: bold;
+            padding: 1.2rem 1rem;
+            border-radius: 60px;
+            cursor: pointer;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            box-shadow: 0 8px 0 #0f1a24, 0 10px 20px black;
+            transition: 0.07s ease-out;
+            margin-bottom: 2rem;
+        }
+
+        .generate-btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0 #0f1a24, 0 5px 12px black;
+            border-color: #7aa9c9;
+        }
+
+        /* Панель настроек */
+        .mode-panel {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            background: #1b212e;
+            padding: 0.8rem;
+            border-radius: 48px;
+            border: 1px solid #354a60;
+        }
+
+        .mode-btn {
+            flex: 1;
+            background: transparent;
+            border: 2px solid #3e5670;
+            color: #9bb7d6;
+            font-family: inherit;
+            font-size: 1.4rem;
+            padding: 0.8rem 0.5rem;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.15s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .mode-btn.active {
+            background: #3d5675;
+            border-color: #7fb4da;
+            color: white;
+            box-shadow: 0 0 12px #4a80aa;
+        }
+
+        /* Кнопка копирования */
+        .copy-section {
+            display: flex;
+            margin-top: 1.5rem;
+            gap: 0.8rem;
+        }
+
+        .copy-btn {
+            background: #1d2a3a;
+            border: 2px solid #4e6790;
+            color: #c0d3ec;
+            font-family: inherit;
+            font-size: 1.3rem;
+            padding: 0.8rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.1s;
+            flex: 2;
+        }
+
+        .copy-btn:active {
+            background: #2f4057;
+            border-color: #809ec9;
+        }
+
+        .copy-feedback {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #86c286;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            text-shadow: 0 0 4px #377e37;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            color: #4d6079;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="generator-card">
+            <h1>⚡ АБСУРДНЫЙ ОПРАВДАТОР ⚡</h1>
+
+            <!-- Текст оправдания с анимацией -->
+            <div class="excuse-display">
+                <div id="excuse" class="excuse-text">жми кнопку, смертный</div>
+            </div>
+
+            <!-- Основная кнопка генерации -->
+            <button class="generate-btn" id="generate">❖ ПОРОДИТЬ ❖</button>
+
+            <!-- Переключатель режимов -->
+            <div class="mode-panel">
+                <button class="mode-btn active" id="modeNormal">📄 официоз</button>
+                <button class="mode-btn" id="modeAbsurd">🌀 абсурд</button>
+            </div>
+
+            <!-- Копирование и фидбек -->
+            <div class="copy-section">
+                <button class="copy-btn" id="copyBtn">📋 скопировать</button>
+                <div class="copy-feedback" id="copyFeedback"></div>
+            </div>
+        </div>
+        <footer># pure frontend hardcore</footer>
+    </div>
+
+    <script>
+        (function() {
+            // ------------------------------------------------------------------
+            // Массивы с оправданиями. Основа основ.
+            // ------------------------------------------------------------------
+            const normalExcuses = [
+                "Я опоздал, потому что мой будильник решил стать философом.",
+                "На улице ветер был такой, что меня сдувало в другую реальность.",
+                "Кот разговаривал со мной 20 минут, пришлось выслушать.",
+                "Инопланетяне проверяли мой Wi-Fi, я не мог отключиться.",
+                "Я наступил на Lego и потерял сознание на час.",
+                "Время пошло по часовой стрелке, а я против.",
+                "Мой навигатор отправил меня в 2015 год, с трудом вернулся.",
+                "Я встретил двойника и выяснял отношения.",
+                "Зарядка на телефоне кончилась, а солнечная не работает.",
+                "Я слишком долго смотрел в зеркало и выпал из реальности."
+            ];
+
+            const absurdExcuses = [
+                "Я здесь, потому что моя тень отказалась выходить на улицу.",
+                "Вселенная решила надо мной пошутить и свернула пространство.",
+                "У меня в голове играет оркестр, дирижёр не отпускал.",
+                "Я пытался поймать свою мысль, но она быстрее.",
+                "Гравитация сегодня работала в обратную сторону.",
+                "Мой хлебец с авокадо оказался порталом в другое измерение.",
+                "Я вступил в переговоры с кактусом, затянуло.",
+                "Соседский кот потребовал объяснить теорию струн.",
+                "У меня закончились буквы, пришлось собирать новые.",
+                "Мой смартфон объявил забастовку и пришлось вести переговоры."
+            ];
+
+            // Текущий режим: 'normal' или 'absurd'
+            let currentMode = 'normal';
+
+            // Элементы DOM
+            const excuseElement = document.getElementById('excuse');
+            const generateBtn = document.getElementById('generate');
+            const modeNormalBtn = document.getElementById('modeNormal');
+            const modeAbsurdBtn = document.getElementById('modeAbsurd');
+            const copyBtn = document.getElementById('copyBtn');
+            const copyFeedback = document.getElementById('copyFeedback');
+
+            // Вспомогательная функция для получения массива по режиму
+            function getCurrentExcuseArray() {
+                return currentMode === 'normal' ? normalExcuses : absurdExcuses;
+            }
+
+            // Функция генерации случайного оправдания (возвращает строку)
+            function generateRandomExcuse() {
+                const array = getCurrentExcuseArray();
+                const randomIndex = Math.floor(Math.random() * array.length);
+                return array[randomIndex];
+            }
+
+            // Функция обновления текста в DOM с анимацией
+            function updateExcuseText(newText) {
+                // Добавляем класс анимации
+                excuseElement.classList.add('pop');
+                
+                // Меняем текст
+                excuseElement.textContent = newText;
+
+                // Убираем класс через короткое время, чтобы анимация повторилась в следующий раз
+                setTimeout(() => {
+                    excuseElement.classList.remove('pop');
+                }, 150);
+            }
+
+            // Обработчик для главной кнопки
+            function handleGenerate() {
+                const newExcuse = generateRandomExcuse();
+                updateExcuseText(newExcuse);
+            }
+
+            // Смена режима
+            function setMode(mode) {
+                currentMode = mode;
+
+                // Визуальная активация кнопок
+                if (mode === 'normal') {
+                    modeNormalBtn.classList.add('active');
+                    modeAbsurdBtn.classList.remove('active');
+                } else {
+                    modeAbsurdBtn.classList.add('active');
+                    modeNormalBtn.classList.remove('active');
+                }
+
+                // Генерируем новое оправдание сразу при смене режима
+                const newExcuse = generateRandomExcuse();
+                updateExcuseText(newExcuse);
+            }
+
+            // Копирование текста в буфер
+            function copyExcuseToClipboard() {
+                const textToCopy = excuseElement.textContent;
+
+                // Используем современный clipboard API с fallback
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(textToCopy)
+                        .then(() => {
+                            showCopyFeedback('✅ ок');
+                        })
+                        .catch(() => {
+                            showCopyFeedback('❌ ошибка');
+                        });
+                } else {
+                    // Старый fallback (почти для всего)
+                    const textarea = document.createElement('textarea');
+                    textarea.value = textToCopy;
+                    textarea.style.position = 'fixed';
+                    textarea.style.opacity = '0';
+                    document.body.appendChild(textarea);
+                    textarea.select();
+                    try {
+                        document.execCommand('copy');
+                        showCopyFeedback('✅ ок');
+                    } catch (err) {
+                        showCopyFeedback('❌ fail');
+                    }
+                    document.body.removeChild(textarea);
+                }
+            }
+
+            // Показать фидбек о копировании и спрятать через 1.5 сек
+            function showCopyFeedback(message) {
+                copyFeedback.textContent = message;
+                setTimeout(() => {
+                    copyFeedback.textContent = '';
+                }, 1500);
+            }
+
+            // ------------------------------------------------------------------
+            // Навешиваем события
+            // ------------------------------------------------------------------
+            generateBtn.addEventListener('click', handleGenerate);
+
+            modeNormalBtn.addEventListener('click', () => setMode('normal'));
+            modeAbsurdBtn.addEventListener('click', () => setMode('absurd'));
+
+            copyBtn.addEventListener('click', copyExcuseToClipboard);
+
+            // Инициализация: показать случайное оправдание при загрузке
+            (function init() {
+                const initialExcuse = generateRandomExcuse();
+                excuseElement.textContent = initialExcuse;
+            })();
+
+        })();
+    </script>
+</body>
+</html>
